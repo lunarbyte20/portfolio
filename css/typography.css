@@ -65,3 +65,31 @@ html.light .dual-heading .bold-word {
 .contact-left-card .dual-heading {
   align-self: flex-start;
 }
+
+/* Mobile: stack script-word below bold-word instead of overlapping */
+@media (max-width: 767px) {
+  .dual-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+
+  .dual-heading .bold-word {
+    font-size: clamp(40px, 12vw, 64px);
+    line-height: 1;
+  }
+
+  .dual-heading .script-word {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    transform: rotate(-4deg);
+    font-size: clamp(28px, 9vw, 48px);
+    margin-top: 4px;
+    display: block;
+    white-space: normal;
+    text-align: center;
+  }
+}
