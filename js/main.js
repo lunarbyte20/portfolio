@@ -1,5 +1,5 @@
 // Main JavaScript entry point
-import { portfolioContent } from '../data/content.js?v=11';
+import { portfolioContent } from '../data/content.js?v=15';
 import { initTheme } from './theme.js';
 import { initNavbar } from './navbar.js';
 import { initScrollProgress } from './scrollprogress.js';
@@ -259,7 +259,7 @@ function injectPortfolioData() {
 
   const matchesQuery = (p, q) => {
     if (!q) return true;
-    const hay = [p.title, p.description, p.category, (p.tools || []).join(' ')].join(' ').toLowerCase();
+    const hay = ([p.title, p.description, p.category, (p.tools || []).join(' ')]).join(' ').toLowerCase();
     return q.toLowerCase().split(/\s+/).every(word => hay.includes(word));
   };
 

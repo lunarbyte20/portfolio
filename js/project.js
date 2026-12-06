@@ -1,5 +1,5 @@
 import { initNavbar } from './navbar.js';
-import { portfolioContent } from '../data/content.js?v=11';
+import { portfolioContent } from '../data/content.js?v=15';
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
   }
-  setText('projectBrowserUrl', `portfolio / ${project.id}`);
+  setText('projectBrowserUrl', `portfolio / ${project.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`);
   setText('projectBannerNo', String(currentIndex + 1).padStart(2, '0'));
 
   const heroIcon = document.getElementById('projectHeroIcon');
@@ -141,7 +141,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.15 });
+    }, { threshold: 0, rootMargin: '0px 0px -5% 0px' });
+    setTimeout(() => revealEls.forEach(el => el.classList.add('in')), 2500);
     revealEls.forEach(el => io.observe(el));
   } else {
     revealEls.forEach(el => el.classList.add('in'));

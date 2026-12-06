@@ -1,5 +1,5 @@
 /* Project case page: original layout (hero -> preview -> content + sidebar -> next), enhanced */
-.case-main { padding-top: 84px; min-height: 100vh; overflow: hidden; }
+.case-main { padding-top: 84px; min-height: 100vh; overflow-x: clip; }
 .case-wrap { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
 .case-wrap[hidden], .case-btn[hidden], .project-gallery[hidden], .case-result[hidden] { display: none !important; }
 

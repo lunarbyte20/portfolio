@@ -1,6 +1,6 @@
 // Single source of truth for Jasmine Nalda's Unified Web Dev & AI Solutions Portfolio
 // To add a new Web Dev or AI project later, just add a new object to the `projects` array below!
-export const portfolioContent = {
+const realContent = {
   personal: {
     name: "Jasmine Nalda",
     title: "Web Developer & AI Solutions Builder",
@@ -183,29 +183,28 @@ export const portfolioContent = {
   //   images:  ["img/projects/<name>/slide-1.png"]   screenshots on the case study page
   //   liveUrl: "https://..."                         shows a "View Live Project" button
   //   result:  "Cut billing time from 20 min to 5"   headline result on the case study page
+  // Set to false to publish the real case studies again.
+  projectsComingSoon: true,
+
   projects: [
     {
       id: "inventory-billing-system",
       filterKey: "business-systems",
       category: "Custom Business Systems",
-      title: "Inventory & Billing Management System",
-      description:
-        "A complete web-based operations tool for managing products, point-of-sale billing, customer orders, purchases, and quotations in one organized workspace.",
+      title: "Inventory & Billing System",
+      description: "One workspace for stock, point-of-sale billing, orders, purchases and quotations, so a product business stops juggling spreadsheets and paper receipts.",
       cardStyle: "dark",
       icon: "fa-solid fa-boxes-stacked",
       year: "2024",
       badge: "",
       tools: ["Laravel 10", "PHP", "Tailwind CSS", "MySQL"],
-      overview:
-        "Built to help product-based businesses move away from error-prone spreadsheets and paper receipts. The system unifies stock tracking, POS checkout, supplier purchases, and client quotations into a single dashboard.",
-      problem:
-        "Tracking stock levels manually across notebooks and spreadsheets leads to overselling, slow billing, and inaccurate sales records.",
-      solution:
-        "Developed a clean web application with real-time stock updates, structured order & purchase management, automated quotation generation, and fast POS billing.",
+      overview: "A web-based operations tool for product businesses. Stock tracking, POS checkout, supplier purchases and client quotations live in one dashboard instead of four separate notebooks and files.",
+      problem: "Stock counts kept in notebooks and spreadsheets drift out of date. The result is overselling, slow checkouts and sales records nobody fully trusts.",
+      solution: "I built a clean web app with live stock updates, structured order and purchase flows, one-click quotations and a fast POS screen, so every sale updates inventory the moment it happens.",
       outcomes: [
-        "Centralized inventory, orders, purchases, and billing into one searchable system.",
-        "Reduced manual calculation errors during checkout and quotation prep.",
-        "Gave business owners a clear daily view of stock and sales activity."
+        "Inventory, orders, purchases and billing in one searchable system.",
+        "Fewer calculation mistakes at checkout and in quotations.",
+        "A clear daily view of stock levels and sales for the owner."
       ],
       link: "project.html?id=inventory-billing-system",
       isHidden: false
@@ -215,75 +214,41 @@ export const portfolioContent = {
       filterKey: "web-presence",
       category: "Websites & Online Presence",
       title: "Browse & Buy Online Storefront",
-      description:
-        "A responsive e-commerce website paired with an easy-to-use admin dashboard so business owners can showcase products and manage orders online.",
+      description: "A mobile-friendly online store with an easy admin dashboard, so owners can show products and manage orders without relying on chat messages.",
       cardStyle: "red",
       icon: "fa-solid fa-bag-shopping",
       year: "2023",
       badge: "",
       tools: ["Laravel 8", "PHP", "MySQL", "Bootstrap 5"],
-      overview:
-        "Designed to give growing retail businesses a reliable online storefront where customers can browse products smoothly while owners control listings and orders from one backend.",
-      problem:
-        "Selling only through social media DMs makes browsing hard for customers and creates messy order tracking for the seller.",
-      solution:
-        "Created a structured online store with product catalogs, cart & checkout flow, and a dedicated admin panel for managing inventory and incoming orders.",
+      overview: "A storefront for growing retail businesses: customers browse and order smoothly, while the owner controls listings, stock and orders from one backend.",
+      problem: "Selling through social media DMs makes products hard to browse and orders hard to track. Details get lost and customers wait for replies.",
+      solution: "I built a complete online store with a product catalog, cart and checkout, plus an admin panel for managing products and incoming orders.",
       outcomes: [
-        "Provided a 24/7 digital storefront accessible on desktop and mobile.",
-        "Simplified product updates and order status tracking through an admin dashboard.",
-        "Improved customer browsing experience compared to manual chat-only selling."
+        "A storefront that is open 24/7 on desktop and mobile.",
+        "Product updates and order tracking handled from one admin page.",
+        "A smoother buying experience than chat-only selling."
       ],
       link: "project.html?id=browse-and-buy-ecommerce",
-      isHidden: false
-    },
-    {
-      id: "rfid-attendance-system",
-      filterKey: "business-systems",
-      category: "Custom Business Systems",
-      title: "Smart RFID Attendance Tracking System",
-      description:
-        "A fast, contactless attendance tracking web system powered by RFID technology to replace manual sign-in sheets and speed up daily record-keeping.",
-      cardStyle: "cream",
-      icon: "fa-solid fa-id-card-clip",
-      year: "2025",
-      badge: "",
-      tools: ["CodeIgniter 4", "PHP", "Tailwind CSS", "RFID", "MySQL"],
-      overview:
-        "Built to streamline daily check-ins and attendance monitoring with instant RFID scanning connected directly to a centralized web portal.",
-      problem:
-        "Paper attendance logs are slow to process, easy to lose, and require hours of manual encoding to generate reports.",
-      solution:
-        "Engineered a web-based attendance portal integrated with RFID card scanning so every tap logs automatically with timestamps and instant lookup.",
-      outcomes: [
-        "Eliminated manual attendance encoding and paper logbooks.",
-        "Delivered instant, accurate attendance records ready for review.",
-        "Created a fast check-in experience that scales smoothly during peak hours."
-      ],
-      link: "project.html?id=rfid-attendance-system",
       isHidden: false
     },
     {
       id: "business-data-dashboards",
       filterKey: "data-clarity",
       category: "Business Clarity & Reporting",
-      title: "Interactive Business Performance Dashboards",
-      description:
-        "Clean, interactive dashboards that transform raw spreadsheet data into clear visual insights so decision-makers can spot trends at a glance.",
+      title: "Business Performance Dashboards",
+      description: "Interactive dashboards that turn messy spreadsheets into clear visuals, so decision-makers can spot trends at a glance.",
       cardStyle: "dark",
       icon: "fa-solid fa-chart-line",
       year: "2024",
       badge: "",
       tools: ["Power BI", "Microsoft Excel", "Data Modeling"],
-      overview:
-        "Focused on turning cluttered rows of raw operational and sales data into intuitive, filterable executive dashboards.",
-      problem:
-        "Business owners often sit on valuable spreadsheet data but struggle to quickly see what's growing, what's slowing down, and where to act.",
-      solution:
-        "Cleaned and structured raw datasets, then designed interactive Power BI and Excel dashboards with clear KPIs, filters, and visual breakdowns.",
+      overview: "Cluttered operational and sales data reshaped into clean, filterable dashboards that answer the questions owners actually ask.",
+      problem: "Plenty of businesses sit on valuable data but can't quickly see what's growing, what's slowing and where to act.",
+      solution: "I cleaned and structured the raw data, then built interactive Power BI and Excel dashboards with clear KPIs, filters and visual breakdowns.",
       outcomes: [
-        "Turned raw spreadsheets into clear, presentation-ready visual reports.",
-        "Made key metrics easy to filter by time period, category, and performance.",
-        "Saved hours of repetitive manual chart-building each reporting cycle."
+        "Raw spreadsheets turned into presentation-ready reports.",
+        "Key metrics filterable by period, category and performance.",
+        "Hours saved on repetitive chart-building each reporting cycle."
       ],
       link: "project.html?id=business-data-dashboards",
       isHidden: false
@@ -292,80 +257,24 @@ export const portfolioContent = {
       id: "lead-capture-ai-workflow",
       filterKey: "ai-workflows",
       category: "AI-Powered Workflows",
-      title: "Automated Lead Capture & Follow-Up Flow",
-      description:
-        "A practical workflow that captures incoming website inquiries, organizes them into a central tracker, and drafts timely personalized follow-ups using AI.",
+      title: "Automated Lead Capture & Follow-Up",
+      description: "A workflow that captures website inquiries, logs them in one tracker and drafts a personalized AI reply, so no lead goes cold.",
       cardStyle: "red",
       icon: "fa-solid fa-bolt",
       year: "2026",
       badge: "Workflow Demo",
       tools: ["Make.com", "Google Sheets", "Gmail", "AI Prompting"],
-      overview:
-        "A foundational automation built to help small teams respond to leads faster without manually copy-pasting contact forms into spreadsheets.",
-      problem:
-        "New client inquiries often sit unanswered in an inbox or get lost because copying details and writing first replies manually takes too long.",
-      solution:
-        "Connected form submissions to an automated workflow that logs lead details, categorizes the inquiry with AI, and triggers an instant notification and tailored draft reply.",
+      overview: "A practical automation for small teams who want to respond to new leads quickly without copying forms into spreadsheets by hand.",
+      problem: "New inquiries sit unanswered in an inbox or get lost, because logging details and writing a first reply takes too long.",
+      solution: "I connected the contact form to an automated flow that logs each lead, categorizes the request with AI, and sends an instant notification with a tailored draft reply.",
       outcomes: [
-        "Zero manual copy-pasting from contact forms into lead trackers.",
-        "Faster, more consistent first response to prospective clients.",
-        "Simple, maintainable setup built on affordable no-code tools."
+        "No manual copy-pasting from forms into trackers.",
+        "Faster, more consistent first replies to prospects.",
+        "A simple setup on affordable no-code tools that is easy to maintain."
       ],
       link: "project.html?id=lead-capture-ai-workflow",
       isHidden: false
     },
-    {
-      id: "ai-faq-inquiry-router",
-      filterKey: "ai-workflows",
-      category: "AI-Powered Workflows",
-      title: "AI FAQ Assistant & Inquiry Router",
-      description:
-        "An AI-powered assistant trained on business FAQs to answer common customer questions 24/7 and route complex requests to the right person.",
-      cardStyle: "cream",
-      icon: "fa-solid fa-robot",
-      year: "2026",
-      badge: "In Progress",
-      tools: ["n8n", "Chatbase", "Gemini AI", "Webhooks"],
-      overview:
-        "An upcoming practical AI workflow designed for service businesses that answer the same customer questions every day.",
-      problem:
-        "Business owners spend hours repeating the same answers about pricing, hours, and services while high-value leads wait.",
-      solution:
-        "Building a lightweight AI knowledge assistant connected via webhooks to answer routine inquiries accurately and escalate real project leads.",
-      outcomes: [
-        "Instant, polite answers to common customer questions anytime.",
-        "Cleaner handoff of qualified leads directly to email or calendar.",
-        "Designed to be easy for non-technical owners to update."
-      ],
-      link: "project.html?id=ai-faq-inquiry-router",
-      isHidden: true
-    },
-    {
-      id: "gym-attendance-portal",
-      filterKey: "business-systems",
-      category: "Custom Business Systems",
-      title: "Gym Member & Attendance Monitoring Portal",
-      description:
-        "A straightforward web portal for fitness businesses to manage active memberships, log daily visits, and keep member records organized.",
-      cardStyle: "dark",
-      icon: "fa-solid fa-dumbbell",
-      year: "2023",
-      badge: "",
-      tools: ["Laravel 8", "PHP", "MySQL", "HTML5"],
-      overview:
-        "Built to help local gyms keep track of active members, check-in history, and membership status without relying on paper logbooks.",
-      problem:
-        "Front-desk staff struggle to verify active memberships and track attendance trends using manual notebooks.",
-      solution:
-        "Created a web-based member directory and attendance log with quick search and clean daily check-in tracking.",
-      outcomes: [
-        "Faster front-desk check-ins and membership verification.",
-        "Organized digital member history in a reliable MySQL database.",
-        "Reduced administrative clutter for daily gym operations."
-      ],
-      link: "project.html?id=gym-attendance-portal",
-      isHidden: true
-    }
   ],
 
   socials: [
@@ -373,3 +282,40 @@ export const portfolioContent = {
     { name: "LinkedIn", url: "https://www.linkedin.com/in/jasminenalda/", iconClass: "linkedin" }
   ]
 };
+
+// ---- Placeholder mode -------------------------------------------------------
+// While projectsComingSoon is true, every project keeps its layout (cards, case
+// study pages, slider, prev/next) but shows lorem ipsum text instead of the real
+// details. Set it to false to publish the real case studies.
+const LOREM_TITLES = [
+  'Lorem Ipsum Dolor Sit', 'Consectetur Adipiscing Elit', 'Sed Do Eiusmod Tempor',
+  'Ut Enim Ad Minim Veniam', 'Duis Aute Irure Dolor', 'Excepteur Sint Occaecat', 'Nemo Enim Ipsam Voluptatem'
+];
+const LOREM_SHORT = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+const LOREM_LONG = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.';
+const LOREM_PART = 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia.';
+
+const toPlaceholder = project => ({
+  ...project,
+  title: LOREM_TITLES[realContent.projects.indexOf(project) % LOREM_TITLES.length],
+  description: LOREM_SHORT,
+  overview: LOREM_LONG,
+  problem: LOREM_PART,
+  solution: LOREM_LONG,
+  outcomes: [
+    'Lorem ipsum dolor sit amet, consectetur adipiscing elit.',
+    'Sed do eiusmod tempor incididunt ut labore et dolore magna.',
+    'Ut enim ad minim veniam, quis nostrud exercitation ullamco.'
+  ],
+  tools: ['Lorem', 'Ipsum', 'Dolor', 'Amet'],
+  year: '2026',
+  badge: 'Coming soon',
+  result: undefined,
+  liveUrl: undefined,
+  images: undefined,
+  image: undefined
+});
+
+export const portfolioContent = realContent.projectsComingSoon
+  ? { ...realContent, projects: realContent.projects.map(toPlaceholder) }
+  : realContent;
