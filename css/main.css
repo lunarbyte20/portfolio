@@ -30,4 +30,4 @@
 
 /* Media Queries Override */
 @import url('responsive.css');
-@import url('components/mobile.css?v=12');
+@import url('components/mobile.css?v=14');

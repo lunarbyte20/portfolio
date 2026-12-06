@@ -163,12 +163,26 @@ function injectPortfolioData() {
     };
     const open = i => { clearTimeout(closeTimer); setActive(i); };
     const closeSoon = () => { clearTimeout(closeTimer); closeTimer = setTimeout(() => setActive(-1), 120); };
+    // Hover devices: hover opens, leaving closes. Touch devices: tap toggles, tap outside closes.
+    const canHover = window.matchMedia('(hover: hover)').matches;
     rows.forEach((r, i) => {
-      r.addEventListener('mouseenter', () => open(i));
-      r.addEventListener('focus', () => open(i));
-      r.addEventListener('click', () => open(i));
+      if (canHover) {
+        r.addEventListener('mouseenter', () => open(i));
+        r.addEventListener('focus', () => open(i));
+        r.addEventListener('click', () => open(i));
+      } else {
+        r.addEventListener('click', () => {
+          clearTimeout(closeTimer);
+          setActive(r.classList.contains('active') ? -1 : i);
+        });
+      }
     });
-    skillsGroupsContainer.addEventListener('mouseleave', closeSoon);
+    if (!canHover) {
+      document.addEventListener('click', e => {
+        if (!skillsGroupsContainer.contains(e.target)) setActive(-1);
+      });
+    }
+    if (canHover) skillsGroupsContainer.addEventListener('mouseleave', closeSoon);
     skillsGroupsContainer.addEventListener('mouseenter', () => clearTimeout(closeTimer));
     skillsGroupsContainer.addEventListener('focusout', e => {
       if (!skillsGroupsContainer.contains(e.relatedTarget)) closeSoon();

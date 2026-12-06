@@ -318,3 +318,10 @@ html:not(.light) .case-end > .case-next { background: var(--bg-card); color: var
   .case-end > a.case-prev { border-radius: var(--pn-r) var(--pn-r) 0 0; border-right: 1px solid var(--border); border-bottom: 0; }
   .case-end > a#nextProjectLink { border-radius: 0 0 var(--pn-r) var(--pn-r); }
 }
+
+/* Case header eyebrow: tidy tag row instead of a dashed run-on line */
+.case-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 16px; font-size: 11px; letter-spacing: .14em; }
+.case-eyebrow i { display: none; }
+.case-eyebrow b { white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; }
+.case-eyebrow #projectFileNo { white-space: nowrap; color: var(--text-muted); font-weight: 600; margin-right: 4px; }
+.case-eyebrow #projectCategoryLabel { padding: 5px 12px; border: 1px solid color-mix(in srgb, var(--red) 55%, transparent); border-radius: 999px; font-weight: 600; letter-spacing: .1em; }
