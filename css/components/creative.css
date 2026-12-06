@@ -610,3 +610,9 @@ body section, body .hero-section, body main, body footer { background-color: tra
   .cert-stats b, html:not(.light) .cert-stats b { font-size: 30px; }
   .cert-stats span { font-size: 9px; letter-spacing: .1em; }
 }
+
+/* Cert stats in dark mode: lifted surface so black tiles don't melt into the page */
+html:not(.light) .cert-stats li:nth-child(1), html:not(.light) .cert-stats li:nth-child(4) {
+  background: linear-gradient(180deg, #2a2623, #221f1c); border-color: rgba(245, 230, 211, .2);
+}
+html:not(.light) .cert-stats li:nth-child(1) { border-color: rgba(245, 230, 211, .2); }

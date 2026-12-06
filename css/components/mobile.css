@@ -156,3 +156,21 @@
 .cert-lightbox-close:hover { background: #a30f1a; color: #fff; }
 @media (max-width: 640px) { .cert-lightbox-content { width: 100%; padding: 56px 14px 14px; } }
 .cert-lightbox-content, .cert-lightbox.active .cert-lightbox-content { transform: none; }
+
+/* ---------- Scroll smoothness ---------- */
+/* Fixed full-screen texture with a blend mode forces a repaint of the whole page on every scroll frame.
+   Drop the blend and promote it to its own layer so scrolling stays on the GPU. */
+html.light body::before { mix-blend-mode: normal !important; opacity: .22 !important; transform: translateZ(0); will-change: transform; }
+html:not(.light) body::before { transform: translateZ(0); }
+
+/* No scroll traps: the booking widget scrolls with the page instead of inside its own box */
+.calendly-embed-container { height: auto !important; overflow: visible !important; }
+.calendly-inline-widget { height: 720px !important; }
+
+/* Horizontal carousel must not hijack vertical page scrolling */
+.cert-carousel { scroll-snap-type: x proximity; touch-action: pan-x pan-y; overscroll-behavior-x: contain; overscroll-behavior-y: auto; }
+.project-filters { touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
+
+/* Don't let the page smooth-scroll fight GSAP and touch scrolling */
+html { scroll-behavior: auto; }
+@media (min-width: 1024px) and (hover: hover) { html { scroll-behavior: smooth; } }
