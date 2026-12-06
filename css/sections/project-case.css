@@ -325,3 +325,7 @@ html:not(.light) .case-end > .case-next { background: var(--bg-card); color: var
 .case-eyebrow b { white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; }
 .case-eyebrow #projectFileNo { white-space: nowrap; color: var(--text-muted); font-weight: 600; margin-right: 4px; }
 .case-eyebrow #projectCategoryLabel { padding: 5px 12px; border: 1px solid color-mix(in srgb, var(--red) 55%, transparent); border-radius: 999px; font-weight: 600; letter-spacing: .1em; }
+
+/* No screenshot yet: keep the placeholder frame short so the case content is visible right below */
+.case-browser:not(.has-shot) .case-browser-body { height: clamp(200px, 30vh, 300px); }
+@media (max-width: 767px) { .case-browser:not(.has-shot) .case-browser-body { height: 190px; min-height: 0; } }
