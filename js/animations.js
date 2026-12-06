@@ -18,7 +18,7 @@ export function initAnimations() {
     onComplete: () => {
       // Clear inline opacity/transform styles so CSS overrides and browser defaults work naturally
       // and guarantee all hero elements are 100% visible and clickable!
-      gsap.set('.hero-badge, .hero-tagline, .hero-name-bold, .hero-name-cursive, .hero-title, .hero-desc, .hero-buttons, .hero-btn-outline, .hero-btn-filled, .hero-social-btn, #heroPhotoBox', {
+      gsap.set('.hero-badge, .hero-name-bold, .hero-title, .hero-desc, .hero-buttons, .hero-btn-outline, .hero-btn-filled, .hero-social-btn, #heroPhotoBox', {
         clearProps: 'opacity,transform,visibility'
       });
     }
@@ -27,14 +27,10 @@ export function initAnimations() {
   // Name bold word: fade in, y: 30 -> 0, duration 0.6s, delay 0.1s
   heroTl.from('.hero-name-bold', { opacity: 0, y: 30, duration: 0.6, ease: "power2.out" }, 0.1);
 
-  // Name cursive word: fade in, opacity 0 -> 1, duration 0.5s, delay 0.3s
-  heroTl.from('.hero-name-cursive', { opacity: 0, duration: 0.5, ease: "power2.out" }, 0.3);
 
   // Available badge: fade in, y: 10 -> 0, duration 0.4s, delay 0.5s
   heroTl.from('.hero-badge', { opacity: 0, y: 10, duration: 0.4, ease: "power2.out" }, 0.5);
 
-  // Tagline: fade in, y: 15 -> 0, duration 0.5s, delay 0.6s
-  heroTl.from('.hero-tagline', { opacity: 0, y: 15, duration: 0.5, ease: "power2.out" }, 0.6);
 
   // Title line: fade in, y: 15 -> 0, duration 0.4s, delay 0.7s
   heroTl.from('.hero-title', { opacity: 0, y: 15, duration: 0.4, ease: "power2.out" }, 0.7);
@@ -57,18 +53,6 @@ export function initAnimations() {
     ease: "power2.out"
   }, 0.7);
 
-  // --- Subtly Parallax Photo ---
-  gsap.to('#heroPhotoBox', {
-    yPercent: 15,
-    ease: "none",
-    scrollTrigger: {
-      trigger: ".hero-section",
-      start: "top top",
-      end: "bottom top",
-      scrub: true
-    }
-  });
-
   // --- Unified Scroll Reveal Animations ---
   // Reusable settings for a consistent slide-up + fade-in effect across the site
   const scrollRevealSettings = {
@@ -89,35 +73,17 @@ export function initAnimations() {
     });
   });
 
-  // 1. About Me (Cards)
-  gsap.from('#about .card', {
-    scrollTrigger: { trigger: '#about', start: "top 85%", once: true },
-    ...scrollRevealSettings
-  });
-
-  // 2. Services (Cards)
+  // 1. Services (Cards)
   gsap.from('#servicesGrid .service-card', {
     scrollTrigger: { trigger: '#services', start: "top 85%", once: true },
     ...scrollRevealSettings
   });
 
-  // 3. Skills (Separate timelines so they animate concurrently)
-  gsap.from('#skills .pill-skill', {
+  // 3. Skills
+  gsap.from('#skills .sk-row, #skills .sk-tool, #skills .sk-core', {
     scrollTrigger: { trigger: '#skills', start: "top 85%", once: true },
     ...scrollRevealSettings,
-    stagger: 0.05 // faster stagger for pills
-  });
-
-  gsap.from('#skills .tool-box', {
-    scrollTrigger: { trigger: '#skills', start: "top 85%", once: true },
-    ...scrollRevealSettings,
-    stagger: 0.1 // stagger for boxes
-  });
-
-  gsap.from('#skills .core-competencies-card', {
-    scrollTrigger: { trigger: '#skills', start: "top 85%", once: true },
-    ...scrollRevealSettings,
-    delay: 0.3 // slight delay to align with the tool boxes
+    stagger: 0.06
   });
 
   // 4. Work / Projects (Cards)
@@ -126,10 +92,15 @@ export function initAnimations() {
     ...scrollRevealSettings
   });
 
-  // 4.5 Process Cards
-  gsap.from('#process .process-card', {
-    scrollTrigger: { trigger: '#process', start: "top 85%", once: true },
-    ...scrollRevealSettings
+  // 4.5 Process steps
+  ScrollTrigger.create({
+    trigger: '#process', start: "top 70%", once: true,
+    onEnter: () => document.getElementById('process')?.classList.add('in')
+  });
+  gsap.from('#process .ps-step', {
+    scrollTrigger: { trigger: '#process', start: "top 80%", once: true },
+    ...scrollRevealSettings,
+    stagger: 0.15
   });
 
   // 4.6 Certifications

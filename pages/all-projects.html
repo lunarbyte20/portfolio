@@ -4,18 +4,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>All Projects | Portfolio</title>
-  <meta name="description" content="All my projects across virtual assistance, e-commerce support, and graphic design.">
+  <title>All Projects | JN</title>
+  <meta name="description" content="Explore Jasmine Nalda's websites, custom business systems, AI workflows, and interactive dashboards.">
 
   <!-- CSS Entrypoint -->
-  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/main.css?v=90">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <link rel="stylesheet" href="../css/sections/project-detail.css">
 
   <!-- Inline SVG Favicon -->
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22 fill=%22%23C1121F%22 font-family=%22Bebas Neue, sans-serif%22 font-weight=%22bold%22>JN</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=8">
 
   <!-- Anti-Flash Inline Theme Checker -->
   <script>
@@ -35,10 +34,10 @@
       <!-- Desktop menu links -->
       <nav class="nav-menu" id="desktopNav">
         <a href="../index.html" class="nav-link" id="nav-hero">Home</a>
-        <a href="../index.html#about" class="nav-link" id="nav-about">About Me</a>
         <a href="../index.html#services" class="nav-link" id="nav-services">Services</a>
-        <a href="../index.html#skills" class="nav-link" id="nav-skills">Skills</a>
         <a href="../index.html#projects" class="nav-link active" id="nav-projects">Work</a>
+        <a href="../index.html#skills" class="nav-link" id="nav-skills">Skills</a>
+        <a href="../index.html#certifications" class="nav-link" id="nav-certifications">Certifications</a>
         <a href="../index.html#contact" class="nav-link" id="nav-contact">Contact</a>
       </nav>
 
@@ -80,23 +79,23 @@
     </button>
     <nav class="mobile-overlay-links">
       <a href="../index.html" class="nav-link" id="m-nav-hero">Home</a>
-      <a href="../index.html#about" class="nav-link" id="m-nav-about">About Me</a>
       <a href="../index.html#services" class="nav-link" id="m-nav-services">Services</a>
-      <a href="../index.html#skills" class="nav-link" id="m-nav-skills">Skills</a>
       <a href="../index.html#projects" class="nav-link active" id="m-nav-projects">Work</a>
+      <a href="../index.html#skills" class="nav-link" id="m-nav-skills">Skills</a>
+      <a href="../index.html#certifications" class="nav-link" id="m-nav-certifications">Certifications</a>
       <a href="../index.html#contact" class="nav-link" id="m-nav-contact">Contact</a>
       <a href="../index.html#contact" class="btn btn-primary"
         style="margin-top: 2rem; width: 80%; max-width: 300px; text-align: center;">Book a Call</a>
     </nav>
   </div>
 
-  <main style="padding-top: 100px; min-height: 100vh;">
+  <main style="padding-top: 84px; min-height: 100vh;">
     <div class="container breadcrumb-section">
       <div class="breadcrumb">
-        <a href="../index.html">Home</a> &gt;
+        <i class="fa-solid fa-folder-open"></i>
+        <a href="../index.html">Home</a> <span class="crumb-sep">/</span>
         <span class="current-page">Work</span>
       </div>
-      <a href="../index.html" class="back-button">&larr; Back to Portfolio</a>
     </div>
 
     <section class="projects-section" style="background-color: transparent;">
@@ -106,16 +105,26 @@
           <span class="script-word">projects</span>
         </div>
         <p class="all-projects-desc">
-          All my projects across virtual assistance, e-commerce support, and graphic design.
+          A growing collection of websites, custom business systems, dashboards, and practical AI workflows built to
+          solve everyday operational challenges.
         </p>
 
-        <!-- Project Filters -->
-        <div class="project-filters" id="projectFilters">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="n8n"><i class="fa-solid fa-diagram-project filter-icon" style="color: #EA4B71;"></i> n8n</button>
-          <button class="filter-btn" data-filter="zapier"><i class="fa-solid fa-bolt filter-icon" style="color: #FF4A00;"></i> Zapier</button>
-          <button class="filter-btn" data-filter="make"><i class="fa-solid fa-network-wired filter-icon" style="color: #A621FF;"></i> Make</button>
-          <button class="filter-btn" data-filter="gohighlevel"><i class="fa-solid fa-rocket filter-icon" style="color: #0088CC;"></i> GoHighLevel</button>
+        <!-- Folder tabs + search -->
+        <div class="work-toolbar">
+          <div class="project-filters" id="projectFilters" role="tablist" aria-label="Project type">
+            <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-folder-open filter-icon"></i> All</button>
+            <button class="filter-btn" data-filter="web-presence"><i class="fa-solid fa-globe filter-icon"></i> Websites</button>
+            <button class="filter-btn" data-filter="business-systems"><i class="fa-solid fa-layer-group filter-icon"></i> Business Systems</button>
+            <button class="filter-btn" data-filter="ai-workflows"><i class="fa-solid fa-wand-magic-sparkles filter-icon"></i> AI Workflows</button>
+            <button class="filter-btn" data-filter="data-clarity"><i class="fa-solid fa-chart-pie filter-icon"></i> Data &amp; Reports</button>
+          </div>
+          <div class="work-tools-right">
+            <label class="work-search" for="projectSearch">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="search" id="projectSearch" placeholder="Search tools or problems" autocomplete="off">
+            </label>
+            <p class="work-count" id="projectCount" aria-live="polite"></p>
+          </div>
         </div>
 
         <!-- GSAP-driven Grid populated by main.js -->
@@ -127,12 +136,9 @@
   </main>
 
   <!-- Footer -->
-  <footer class="container" style="border-top: 0.5px solid var(--border); padding: 32px 0;">
-    <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
-      <span style="font-size: 13px; color: var(--text-muted);" id="footerCopyright">
-        © 2026 Jasmine Nalda. All rights reserved.
-      </span>
-    </div>
+  <footer class="site-footer">
+    <span id="footerCopyright">© 2026 Jasmine Nalda. All rights reserved.</span>
+    <a href="#top">Back to top &uarr;</a>
   </footer>
 
   <!-- GSAP Core CDN Import -->
@@ -141,7 +147,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 
   <!-- JavaScript Main Module -->
-  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/main.js?v=26"></script>
 
 
 </body>

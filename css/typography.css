@@ -60,7 +60,7 @@ html.light .dual-heading .bold-word {
 }
 
 /* Fix flex stretching so dual headings wrap their text exactly, allowing absolute overlap positioning to work properly */
-.about-bio-card .dual-heading,
+.about-story-col .dual-heading,
 .skills-left .dual-heading,
 .contact-left-card .dual-heading {
   align-self: flex-start;

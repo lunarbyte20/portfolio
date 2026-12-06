@@ -1,0 +1,144 @@
+/* Responsive layer: loaded last so it wins over section styles. */
+
+/* ---------- Tablet & down ---------- */
+@media (max-width: 767px) {
+  .hero-container { grid-template-columns: 1fr; gap: 36px; text-align: center; }
+  .hero-left { align-items: center; }
+  .hero-name-wrapper, .hero-badge, .hero-title { align-self: center; justify-content: center; }
+  .hero-name-wrapper { align-items: center; }
+  .hero-desc { margin-inline: auto; }
+  .hero-proof { margin-inline: auto; justify-items: center; text-align: center; }
+  .hero-buttons, .hero-socials { justify-content: center; }
+  .hero-right { order: -1; margin-top: 0; }
+  .hero-image-placeholder { max-width: min(340px, 78vw); }
+  .hero-section { min-height: 0; padding-top: 110px; align-items: flex-start; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .hero-section { padding-top: 96px; padding-bottom: 48px; }
+  .hero-title { font-size: 11px; letter-spacing: .14em; }
+  .hero-title::before { display: none; }
+  .hero-name-bold { font-size: clamp(38px, 12vw, 52px); }
+  .hero-proof { grid-template-columns: repeat(2, 1fr); gap: 16px 12px; width: 100%; }
+  .hero-buttons { flex-direction: column; width: 100%; gap: 12px; }
+  .hero-buttons > * { width: 100%; justify-content: center; text-align: center; }
+}
+
+@media (max-width: 640px) {
+  .contact-email-value { white-space: normal; overflow-wrap: anywhere; word-break: break-word; font-size: 20px; }
+  .hero-image-placeholder { max-width: min(300px, 74vw); }
+}
+
+.calendly-embed-container, .calendly-inline-widget { max-width: 100%; box-sizing: border-box; }
+@media (max-width: 640px) {
+  .calendly-inline-widget { min-width: 0 !important; }
+  .calendly-embed-container { padding: .5rem !important; height: 600px !important; }
+}
+
+/* Tablet: compact nav via the drawer so links never collide */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav-menu { display: none !important; }
+  .hamburger { display: flex !important; }
+  .hero-container { gap: 32px; }
+  .hero-section { padding-top: 96px; }
+}
+
+/* Filter tabs: swipeable row on phones only; centered on larger screens */
+@media (max-width: 700px) {
+  .project-filters { flex-wrap: nowrap !important; overflow-x: auto !important; justify-content: flex-start; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .project-filters::-webkit-scrollbar { display: none; }
+  .project-filters .filter-btn { flex: 0 0 auto !important; white-space: nowrap; }
+}
+
+/* Large screens: keep the nav aligned with the 1400px content column, and cap section width */
+@media (min-width: 1500px) {
+  .navbar-container { max-width: 1400px; margin-inline: auto; }
+}
+@media (min-width: 2200px) {
+  html { font-size: 112.5%; }
+}
+
+/* ---------- Phones: compact scale (less "everything is huge") ---------- */
+@media (max-width: 640px) {
+  section { padding-top: 44px; padding-bottom: 44px; }
+
+  /* headings */
+  .dual-heading .bold-word { font-size: clamp(30px, 9vw, 38px) !important; }
+  .dual-heading .script-word { font-size: clamp(24px, 7vw, 30px) !important; }
+  .dual-heading { margin-bottom: 12px; }
+  .ps-sub, .process-subtitle, .section-subtitle, .projects-subtitle { font-size: 14px; }
+
+  /* hero */
+  .hero-section { padding-top: 84px; padding-bottom: 36px; }
+  .hero-container { gap: 22px; }
+  .hero-image-placeholder { max-width: min(220px, 58vw); border-width: 2px; }
+  .hero-name-bold { font-size: clamp(32px, 10vw, 40px); }
+  .hero-desc { font-size: 14px; line-height: 1.6; }
+  .hero-title { font-size: 10.5px; }
+  .hero-proof strong { font-size: 24px; }
+  .hero-proof span { font-size: 10px; }
+  .hero-btn-outline, .hero-btn-filled { padding: 12px 20px; font-size: 14px; min-height: 44px; }
+
+  /* services */
+  .service-card { padding: 22px 20px; }
+  .service-icon-wrapper { margin-bottom: 14px; }
+  .service-title { font-size: 28px; min-height: 0; margin-bottom: 8px; }
+  .service-desc { font-size: 15px; margin-bottom: 10px; }
+  .service-long-desc { font-size: 14px; line-height: 1.6; }
+
+  /* projects */
+  .card-image { height: 150px; }
+  .project-title { font-size: 20px; }
+  .project-desc, .project-card-body p { font-size: 13.5px; }
+
+  /* skills */
+  .sk-row-title { font-size: 20px; }
+  .sk-tool { padding: 12px 14px; }
+
+  /* process */
+  .ps-card { padding: 20px 18px 18px; }
+  .ps-title { font-size: 24px; }
+  .ps-desc { font-size: 13.5px; }
+  .ps-track { gap: 16px; }
+
+  /* contact, faq, certs */
+  .contact-email-value { font-size: 17px; }
+  .faq-q, .faq-question { font-size: 15px; }
+
+  body { font-size: 15px; }
+}
+
+@media (max-width: 640px) {
+  .hero-section { padding-top: 76px !important; padding-bottom: 28px !important; }
+  .hero-left { gap: 12px; }
+  .hero-buttons { flex-direction: row !important; gap: 10px; }
+  .hero-buttons > * { flex: 1; width: auto; padding-inline: 12px; }
+  .hero-proof { padding-top: 12px; margin: 4px 0; }
+  .hero-badge { margin-bottom: 4px; }
+  .hero-title { margin: 0; }
+}
+
+/* Phones: script word overlaps the bold word (desktop look), not stacked below */
+@media (max-width: 767px) {
+  .dual-heading { display: block; width: fit-content; max-width: 100%; margin: 0 auto 1.6rem; position: relative; }
+  .dual-heading .bold-word { text-align: center; }
+  .dual-heading .script-word {
+    position: absolute !important; right: -.1em !important; bottom: -.42em !important; left: auto !important;
+    margin: 0 !important; transform: rotate(-6deg); white-space: nowrap; text-align: right; z-index: 5;
+  }
+  .about-story-col .dual-heading, .skills-left .dual-heading, .contact-left-card .dual-heading { margin-inline: 0; }
+}
+
+/* Home page filter pills: smaller and centered */
+#projects .project-filters { justify-content: center; gap: 8px; margin-bottom: 28px; }
+#projects .filter-btn { padding: 6px 14px; font-size: 12.5px; gap: 6px; }
+#projects .filter-icon { font-size: 12px; }
+@media (max-width: 700px) { #projects .project-filters { justify-content: flex-start; } }
+
+/* Desktop: photo spans the full height of the text block (top and bottom aligned) */
+@media (min-width: 1024px) {
+  .hero-container { align-items: stretch; }
+  .hero-right, .hero-image-wrapper, #heroPhotoBox { height: 100%; }
+  .hero-image-placeholder { height: 100%; aspect-ratio: auto; max-width: 460px; margin-left: auto; margin-right: 0; }
+}

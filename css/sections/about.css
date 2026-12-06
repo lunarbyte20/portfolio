@@ -1,358 +1,265 @@
-/* About Section - Redesign */
+/* About Section — Editorial Client-Focused Redesign */
 .about-section {
-  padding: 80px 0;
-  background-color: var(--bg-secondary);
+  padding-top: 110px;
+  padding-bottom: 110px;
+  background-color: transparent;
 }
 
-.about-new-grid {
+.about-editorial-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.5rem;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: 64px;
+  align-items: center;
+}
+
+/* Left Column: Story & Positioning */
+.about-story-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.about-eyebrow {
+  font-family: 'Inter', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--red);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.about-header {
+  margin-bottom: 38px;
 }
 
 @media (min-width: 768px) {
-  .about-new-grid {
-    grid-template-columns: 40fr 60fr;
+  .about-header .script-word {
+    font-size: clamp(32px, 4.4vw, 54px);
+    bottom: -0.38em;
+    right: -0.45em;
   }
 }
 
-.about-left-col,
-.about-right-col {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-/* Card Overrides for About Section */
-.about-section .card {
-  padding: 32px;
-  border-radius: 20px;
-  border: var(--border-width) solid var(--border);
-}
-
-@media (max-width: 767px) {
-  .about-section .card {
-    padding: 24px;
-  }
-}
-
-.about-section .card-default {
-  background-color: var(--bg-card);
-}
-
-.about-section .card-light {
-  background-color: var(--cream);
-  border-color: var(--cream);
-  color: #0e0e0c;
-}
-
-html.light .about-section .card-light {
-  background-color: var(--bg-card);
-  border-color: var(--border);
-  color: var(--text-primary);
-}
-
-/* Header within Cards */
-.about-card-header {
-  margin-bottom: 24px;
-}
-
-.about-card-title {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 32px;
-  color: var(--cream);
-  margin-bottom: 4px;
-  letter-spacing: 0.05em;
-}
-
-.card-light .about-card-title {
-  color: #0e0e0c;
-}
-
-html.light .about-card-title {
-  color: var(--text-primary);
-}
-
-.about-card-subtitle {
-  font-family: 'Inter', sans-serif;
-  font-size: 11px;
+.about-lead-statement {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: clamp(22px, 2.4vw, 30px);
   font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
-/* Timeline */
-.about-timeline {
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  gap: 20px;
-}
-
-.about-timeline::before {
-  content: '';
-  position: absolute;
-  left: 5px;
-  top: 8px;
-  bottom: 8px;
-  width: 2px;
-  background-color: var(--border);
-}
-
-.about-timeline-item {
-  display: flex;
-  gap: 16px;
-  position: relative;
-}
-
-.about-timeline-dot {
-  width: 12px;
-  height: 12px;
-  background-color: var(--red);
-  border-radius: 50%;
-  margin-top: 5px;
-  z-index: 2;
-  flex-shrink: 0;
-}
-
-.about-timeline-content {
-  flex-grow: 1;
-}
-
-.about-timeline-head,
-.about-edu-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  margin-bottom: 6px;
-}
-
-.about-timeline-title,
-.about-edu-title {
-  font-family: 'Inter', sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--cream);
-  margin: 0;
-  line-height: 1.4;
-}
-
-html.light .about-timeline-title,
-html.light .about-edu-title {
+  line-height: 1.35;
   color: var(--text-primary);
+  margin: 0 0 22px 0;
+  letter-spacing: -0.015em;
 }
 
-.about-timeline-subtext,
-.about-edu-subtext {
+.about-story-text {
   font-family: 'Inter', sans-serif;
-  font-size: 13px;
+  font-size: 15.5px;
+  line-height: 1.78;
   color: var(--text-muted);
-  margin: 0;
+  margin: 0 0 18px 0;
+  max-width: 600px;
 }
 
-.about-badge {
-  font-family: 'Inter', sans-serif;
-  font-size: 10px;
-  font-weight: 700;
-  background-color: var(--red);
-  color: var(--cream);
-  padding: 3px 8px;
-  border-radius: 4px;
-  white-space: nowrap;
-}
-
-/* Education List */
-.about-edu-list {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.about-edu-item {
-  position: relative;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--border);
-}
-
-.about-edu-item:last-child {
-  padding-bottom: 0;
-  border-bottom: none;
-}
-
-/* Identity Tags */
-.about-tags-row {
+.about-credibility-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+  margin: 12px 0 32px 0;
 }
 
-.about-tag {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 8px 16px;
-  font-family: 'Inter', sans-serif;
-  font-size: 13px;
-  color: var(--cream);
+.about-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-}
-
-html.light .about-tag {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
-/* Bio Content */
-.about-bio-card {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.about-bio-content {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.about-bio-group {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.about-bio-label {
-  font-family: 'Inter', sans-serif;
+.about-pill i {
+  color: var(--red);
   font-size: 12px;
-  font-weight: 700;
-  color: #0e0e0c;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+}
+
+.about-cta-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 
-html.light .about-bio-label {
-  color: var(--text-primary);
-}
-
-.red-arrow {
-  color: var(--red);
-  font-weight: bold;
-}
-
-.about-bio-text {
+.about-secondary-link {
   font-family: 'Inter', sans-serif;
-  font-size: 15px;
-  color: #0e0e0c;
-  line-height: 1.7;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--border);
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.about-secondary-link:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+/* Right Column: 3 Client-Promise Value Cards */
+.about-pillars-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.about-value-card {
+  border-radius: 18px;
+  padding: 26px 28px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.about-value-card:hover {
+  transform: translateY(-4px);
+}
+
+.value-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.value-card-num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+
+.value-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.value-card-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  margin: 0 0 8px 0;
+}
+
+.value-card-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
   margin: 0;
 }
 
-html.light .about-bio-text {
+/* Variant 1: Dark / Neutral Card */
+.value-dark {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(14, 14, 12, 0.05);
+}
+
+.value-dark .value-card-num {
+  color: var(--red);
+}
+
+.value-dark .value-card-icon {
+  background-color: rgba(193, 18, 31, 0.12);
+  color: var(--red);
+}
+
+.value-dark .value-card-title {
+  color: var(--text-primary);
+}
+
+.value-dark .value-card-desc {
   color: var(--text-muted);
 }
 
-.card-light .bold-word {
-  color: #0e0e0c !important;
+/* Variant 2: Red Accent Card */
+.value-red {
+  background-color: var(--red);
+  border: 1px solid #8b0000;
 }
 
-html.light .card-light .bold-word {
-  color: var(--text-primary) !important;
+.value-red .value-card-num {
+  color: rgba(245, 230, 211, 0.75);
 }
 
-.about-dev-section {
-  margin-top: 8px;
-  /* Was 18px top margin in previous step, now handled via padding/margin combo */
-  padding-top: 24px;
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
-  display: flex;
+.value-red .value-card-icon {
+  background-color: rgba(245, 230, 211, 0.18);
+  color: var(--cream);
 }
 
-html.light .about-dev-section {
-  border-top: 1px solid var(--border);
+.value-red .value-card-title {
+  color: var(--cream);
 }
 
-.about-dev-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: 'Inter', sans-serif;
-  font-size: 13px;
+.value-red .value-card-desc {
+  color: rgba(245, 230, 211, 0.9);
+}
+
+/* Variant 3: Cream Card */
+.value-cream {
+  background-color: var(--cream);
+  border: 1px solid rgba(14, 14, 12, 0.14);
+  box-shadow: 0 8px 24px rgba(14, 14, 12, 0.05);
+}
+
+.value-cream .value-card-num {
   color: var(--red);
-  text-decoration: none;
-  padding: 12px 16px;
-  border: 1px solid var(--red);
-  border-radius: 12px;
-  background: transparent;
-  transition: all 0.2s ease;
-  width: fit-content;
 }
 
-.about-dev-link:hover {
-  text-decoration: underline;
+.value-cream .value-card-icon {
+  background-color: rgba(193, 18, 31, 0.12);
+  color: var(--red);
 }
 
-.dev-icon {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 15px;
-  font-weight: bold;
+.value-cream .value-card-title {
+  color: #0e0e0c;
 }
 
-/* Stat Cards in About Left Column */
-.stat-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 24px 20px; /* Reduced padding */
+.value-cream .value-card-desc {
+  color: #3a332c;
 }
 
-.stat-val {
-  font-family: 'Bebas Neue', sans-serif;
-  font-size: 130px; /* Bigger font size */
-  line-height: 0.9;
-  margin-bottom: 0px; /* Reduced margin */
-}
-
-.stat-label {
-  font-family: 'Inter', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  margin-top: 8px; /* Slight top margin to separate from huge number */
-}
-
-/* Specific colors based on svc classes */
-.svc-light .stat-val { color: #0e0e0c; }
-html.dark .svc-light .stat-val { color: var(--text-primary); }
-.svc-light .stat-label { color: #6e6e73; }
-
-.svc-red .stat-val { color: var(--cream); }
-.svc-red .stat-label { color: var(--cream); opacity: 0.8; }
-
-.svc-cream .stat-val { color: #0e0e0c; }
-.svc-cream .stat-label { color: #6e6e73; }
-
-/* Visual connection line between left and right columns */
-@media (min-width: 768px) {
-  .about-new-grid {
-    position: relative;
+/* Responsive */
+@media (max-width: 991px) {
+  .about-section {
+    padding-top: 80px;
+    padding-bottom: 80px;
   }
-  .about-new-grid::after {
-    content: '';
-    position: absolute;
-    left: 40%; /* Left column is 40fr, right is 60fr. 40% roughly divides them */
-    top: 50px;
-    bottom: 50px;
-    width: 1px;
-    background-color: var(--border);
-    opacity: 0.5;
+
+  .about-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-value-card {
+    padding: 22px 20px;
+  }
+
+  .about-cta-row {
+    width: 100%;
+  }
+
+  .about-cta-row .btn {
+    width: 100%;
+    text-align: center;
   }
 }

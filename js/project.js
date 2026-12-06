@@ -1,8 +1,10 @@
 import { initNavbar } from './navbar.js';
+import { portfolioContent } from '../data/content.js?v=11';
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
-  // Theme Toggle logic for this page
+
+  // Theme Toggle logic for project detail page
   const themeToggle = document.getElementById('themeToggle');
   if (themeToggle) {
     themeToggle.addEventListener('click', () => {
@@ -14,111 +16,137 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Slider Logic
-  const slides = document.querySelectorAll('.slide');
-  const dots = document.querySelectorAll('.dot');
-  const prevBtn = document.querySelector('.slider-prev');
-  const nextBtn = document.querySelector('.slider-next');
-  let currentSlide = 0;
-  let slideInterval;
+  // Dynamic Case Study Hydration from data/content.js
+  const projects = portfolioContent.projects || [];
+  if (projects.length === 0) return;
 
-  if (slides.length === 0) return;
+  const params = new URLSearchParams(window.location.search);
+  const projectId = params.get('id');
+  const currentIndex = Math.max(
+    0,
+    projects.findIndex(p => p.id === projectId)
+  );
+  const project = projects[currentIndex];
+  const nextProject = projects[(currentIndex + 1) % projects.length];
 
-  function goToSlide(index) {
-    slides[currentSlide].classList.remove('active');
-    if (dots.length > 0) dots[currentSlide].classList.remove('active');
-    currentSlide = (index + slides.length) % slides.length;
-    slides[currentSlide].classList.add('active');
-    if (dots.length > 0) dots[currentSlide].classList.add('active');
+  document.title = `${project.title} | JN`;
+
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el && text !== undefined) el.textContent = text;
+  };
+
+  setText('projectBreadcrumb', project.title);
+  setText('projectCategoryLabel', project.category);
+  setText('projectHeadline', project.title);
+  setText('projectYearHero', project.year || '2026');
+  setText('projectYearSidebar', project.year || '2026');
+  setText('projectCategorySidebar', project.category);
+  setText('projectOverview', project.overview || project.description);
+  setText('projectProblem', project.problem || '');
+  setText('projectSolution', project.solution || '');
+  setText('projectHeroSubtitle', project.category);
+
+  // Optional fields: result headline, live link, screenshots
+  const resultEl = document.getElementById('projectResult');
+  if (resultEl && project.result) {
+    resultEl.textContent = project.result;
+    resultEl.hidden = false;
   }
-
-  function nextSlide() {
-    goToSlide(currentSlide + 1);
+  const liveLink = document.getElementById('projectLiveLink');
+  if (liveLink && project.liveUrl) {
+    liveLink.href = project.liveUrl;
+    liveLink.hidden = false;
   }
-
-  function prevSlide() {
-    goToSlide(currentSlide - 1);
-  }
-
-  function startSlider() {
-    slideInterval = setInterval(nextSlide, 4000);
-  }
-
-  function stopSlider() {
-    clearInterval(slideInterval);
-  }
-
-  if (prevBtn && nextBtn) {
-    prevBtn.addEventListener('click', () => {
-      prevSlide();
-      stopSlider();
-      startSlider();
-    });
-
-    nextBtn.addEventListener('click', () => {
-      nextSlide();
-      stopSlider();
-      startSlider();
-    });
-  }
-
-  dots.forEach((dot, index) => {
-    dot.addEventListener('click', () => {
-      goToSlide(index);
-      stopSlider();
-      startSlider();
-    });
-  });
-
-  startSlider();
-
-  // Lightbox Logic
-  const lightbox = document.createElement('div');
-  lightbox.id = 'lightbox';
-  
-  const closeBtn = document.createElement('button');
-  closeBtn.innerHTML = '&times;';
-  closeBtn.className = 'lightbox-close';
-  lightbox.appendChild(closeBtn);
-  
-  const contentWrapper = document.createElement('div');
-  contentWrapper.className = 'lightbox-content';
-  lightbox.appendChild(contentWrapper);
-
-  document.body.appendChild(lightbox);
-
-  slides.forEach(slide => {
-    slide.style.cursor = 'pointer';
-    
-    slide.addEventListener('click', () => {
-      lightbox.classList.add('active');
-      contentWrapper.innerHTML = ''; 
-      
-      const img = slide.querySelector('img');
-      if (img) {
-        const clone = img.cloneNode();
-        contentWrapper.appendChild(clone);
-      } else {
-        const style = getComputedStyle(slide);
-        const placeholder = document.createElement('div');
-        placeholder.style.width = '80vw';
-        placeholder.style.height = '80vh';
-        placeholder.style.backgroundColor = style.backgroundColor;
-        placeholder.style.backgroundImage = style.backgroundImage;
-        placeholder.style.backgroundSize = 'contain';
-        placeholder.style.backgroundPosition = 'center';
-        placeholder.style.backgroundRepeat = 'no-repeat';
-        placeholder.style.borderRadius = '8px';
-        contentWrapper.appendChild(placeholder);
+  const gallery = document.getElementById('projectGallery');
+  if (Array.isArray(project.images) && project.images.length) {
+    // All screenshots go in a slider inside the browser frame
+    const browser = document.getElementById('projectVisualBanner');
+    const body = document.getElementById('projectVisualBody');
+    if (browser && body) {
+      browser.classList.add('has-shot');
+      const imgs = project.images;
+      body.innerHTML = `
+        <div class="case-slider">
+          <div class="case-slides">${imgs.map(src => `<div class="case-slide" style="--bg:url('../${src}')"><img src="../${src}" alt="${project.title} screenshot"></div>`).join('')}</div>
+          ${imgs.length > 1 ? `
+          <button class="case-slider-btn prev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="case-slider-btn next" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+          <div class="case-slider-dots">${imgs.map((_, i) => `<button aria-label="Image ${i + 1}"></button>`).join('')}</div>` : ''}
+        </div>`;
+      if (imgs.length > 1) {
+        const track = body.querySelector('.case-slides');
+        const dots = body.querySelectorAll('.case-slider-dots button');
+        let idx = 0;
+        const go = n => {
+          idx = (n + imgs.length) % imgs.length;
+          track.style.transform = `translateX(-${idx * 100}%)`;
+          dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+        };
+        body.querySelector('.prev').addEventListener('click', () => go(idx - 1));
+        body.querySelector('.next').addEventListener('click', () => go(idx + 1));
+        dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+        go(0);
       }
-      stopSlider(); 
-    });
-  });
-
-  lightbox.addEventListener('click', e => {
-    if (e.target === lightbox || e.target === closeBtn) {
-      lightbox.classList.remove('active');
-      startSlider();
     }
-  });
+  }
+  setText('projectBrowserUrl', `portfolio / ${project.id}`);
+  setText('projectBannerNo', String(currentIndex + 1).padStart(2, '0'));
+
+  const heroIcon = document.getElementById('projectHeroIcon');
+  if (heroIcon && project.icon) {
+    heroIcon.className = project.icon;
+  }
+
+  const toolsHTML = (project.tools || [])
+    .map(tool => `<span class="tool-pill">${tool}</span>`)
+    .join('');
+
+  const toolsHero = document.getElementById('projectToolsHero');
+  const toolsSidebar = document.getElementById('projectToolsSidebar');
+  if (toolsHero) toolsHero.innerHTML = toolsHTML;
+  if (toolsSidebar) toolsSidebar.innerHTML = toolsHTML;
+
+  const outcomesList = document.getElementById('projectOutcomes');
+  if (outcomesList && Array.isArray(project.outcomes)) {
+    outcomesList.innerHTML = project.outcomes
+      .map(item => `<li><i class="fa-solid fa-check"></i><span>${item}</span></li>`)
+      .join('');
+  }
+
+  const statusSidebar = document.getElementById('projectStatusSidebar');
+  if (statusSidebar) {
+    const statusText = project.badge || 'Completed';
+    statusSidebar.innerHTML = `<span class="status-dot completed"></span>${statusText}`;
+  }
+
+  const pad = n => String(n).padStart(2, '0');
+  setText('projectFileNo', `${pad(currentIndex + 1)} / ${pad(projects.length)}`);
+  setText('nextProjectNo', pad(((currentIndex + 1) % projects.length) + 1));
+  setText('nextProjectTitle', nextProject.title);
+  const nextLink = document.getElementById('nextProjectLink');
+  if (nextLink) {
+    nextLink.href = `project.html?id=${nextProject.id}`;
+  }
+
+  const prevIndex = (currentIndex - 1 + projects.length) % projects.length;
+  const prevProject = projects[prevIndex];
+  setText('prevProjectNo', pad(prevIndex + 1));
+  setText('prevProjectTitle', prevProject.title);
+  const prevLink = document.getElementById('prevProjectLink');
+  if (prevLink) prevLink.href = `project.html?id=${prevProject.id}`;
+
+  // Reveal sections as they scroll into view
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  // Footer copyright
+  setText('footerCopyright', portfolioContent.personal.copyright);
 });

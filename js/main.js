@@ -1,9 +1,9 @@
 // Main JavaScript entry point
-import { portfolioContent } from '../data/content.js';
+import { portfolioContent } from '../data/content.js?v=11';
 import { initTheme } from './theme.js';
 import { initNavbar } from './navbar.js';
 import { initScrollProgress } from './scrollprogress.js';
-import { initAnimations } from './animations.js';
+import { initAnimations } from './animations.js?v=7';
 import { initCounter } from './counter.js';
 import { initForm } from './form.js';
 
@@ -112,78 +112,171 @@ function injectPortfolioData() {
     }).join('');
   }
 
-  // --- Skills pills ---
+  // --- Skills: interactive categories + toolbox ---
   const skillsGroupsContainer = document.getElementById('skillsGroupsContainer');
-  if (skillsGroupsContainer) {
-    skillsGroupsContainer.innerHTML = data.skills.categories.map(group => {
-      return `
-        <div class="skills-group">
-          <h4 class="skills-group-title">${group.name}</h4>
-          <div class="skills-pills">
-            ${group.tags.map(tag => `<span class="pill-skill">${tag}</span>`).join('')}
-          </div>
-        </div>
-      `;
-    }).join('');
-  }
-
-  // --- Bento Tools Grid ---
   const toolsBentoGrid = document.getElementById('toolsBentoGrid');
-  if (toolsBentoGrid) {
-    toolsBentoGrid.innerHTML = data.skills.tools.map((tool, index) => {
-      const isFeatured = index === 0;
-      const featuredClass = isFeatured ? 'tool-box-featured' : '';
-
-      return `
-        <div class="tool-box ${featuredClass}">
-          <i class="${tool.iconClass} tool-icon"></i>
-          <span class="tool-name">${tool.name}</span>
+  if (skillsGroupsContainer && toolsBentoGrid) {
+    const cats = data.skills.categories;
+    skillsGroupsContainer.innerHTML = cats.map((group, i) => `
+      <article class="sk-row" data-cat="${i}" tabindex="0" role="button" aria-expanded="false">
+        <div class="sk-row-head">
+          <span class="sk-row-num">${String(i + 1).padStart(2, '0')}</span>
+          <div class="sk-row-text">
+            <h4 class="sk-row-title">${group.name}</h4>
+            <p class="sk-row-blurb">${group.blurb || ''}</p>
+          </div>
+          <i class="fa-solid fa-arrow-right sk-row-go"></i>
         </div>
-      `;
-    }).join('');
+        <div class="sk-row-body"><div class="sk-row-tags">
+          ${group.tags.map(tag => `<span class="pill-skill">${tag}</span>`).join('')}
+        </div></div>
+      </article>
+    `).join('');
+
+    toolsBentoGrid.innerHTML = data.skills.tools.map((tool, i) => `
+        <div class="sk-tool" tabindex="0" data-cats="${(tool.cats || []).join(',')}">
+          <span class="sk-tool-idx">${String(i + 1).padStart(2, '0')}</span>
+          <i class="${tool.iconClass} sk-tool-icon"></i>
+          <span class="sk-tool-name">${tool.name}</span>
+        </div>
+      `).join('');
+
+    const rows = [...skillsGroupsContainer.querySelectorAll('.sk-row')];
+    const tools = [...toolsBentoGrid.querySelectorAll('.sk-tool')];
+    const hint = document.getElementById('skHint');
+    let closeTimer;
+    const setActive = idx => {
+      rows.forEach((r, i) => {
+        r.classList.toggle('active', i === idx);
+        r.setAttribute('aria-expanded', String(i === idx));
+      });
+      tools.forEach(t => {
+        const mine = idx >= 0 && t.dataset.cats.split(',').filter(Boolean).includes(String(idx));
+        t.classList.toggle('lit', mine);
+        t.classList.toggle('dim', idx >= 0 && !mine);
+      });
+      if (hint) {
+        hint.textContent = idx >= 0
+          ? `${tools.filter(t => t.classList.contains('lit')).length} tools for ${cats[idx].name}`
+          : '';
+      }
+    };
+    const open = i => { clearTimeout(closeTimer); setActive(i); };
+    const closeSoon = () => { clearTimeout(closeTimer); closeTimer = setTimeout(() => setActive(-1), 120); };
+    rows.forEach((r, i) => {
+      r.addEventListener('mouseenter', () => open(i));
+      r.addEventListener('focus', () => open(i));
+      r.addEventListener('click', () => open(i));
+    });
+    skillsGroupsContainer.addEventListener('mouseleave', closeSoon);
+    skillsGroupsContainer.addEventListener('mouseenter', () => clearTimeout(closeTimer));
+    skillsGroupsContainer.addEventListener('focusout', e => {
+      if (!skillsGroupsContainer.contains(e.relatedTarget)) closeSoon();
+    });
+    setActive(-1);
   }
 
   // --- Work & Projects ---
   const projectsGrid = document.getElementById('projectsGrid');
   const allProjectsGrid = document.getElementById('allProjectsGrid');
+  const isPagesDir = window.location.pathname.includes('/pages/') || window.location.pathname.includes('\\pages\\');
+  const pagePrefix = isPagesDir ? '' : 'pages/';
 
-  if (projectsGrid) {
-    let visibleProjectsHTML = '';
-
-    const visibleProjects = data.projects.filter(p => !p.isHidden);
-
-    visibleProjects.forEach((project) => {
-      const cardClass = `proj-${project.cardStyle}`;
-      const cardHTML = `
-        <div class="project-card ${cardClass}">
-          <div class="card-image">
-            <span>Image Placeholder</span>
-          </div>
-          <a href="${window.location.pathname.includes('/pages/') || window.location.pathname.includes('\\pages\\') ? '' : 'pages/'}${project.link}" class="project-card-link">
-            <div class="project-card-body">
-              <span class="project-category">${project.category}</span>
-              <h3 class="project-title">${project.title}</h3>
-              <p class="project-desc">${project.description}</p>
-              <span class="project-view-link">View project &rarr;</span>
-            </div>
-          </a>
+  const buildProjectCardHTML = (project, extraClass = '', index = 0) => {
+    const cardClass = `proj-${project.cardStyle}`;
+    const visualHTML = project.image
+      ? `<img src="${isPagesDir ? '../' : ''}${project.image}" alt="${project.title}" style="width: 100%; height: 100%; object-fit: cover;">`
+      : `
+        <div class="card-visual-fallback">
+          <span class="card-visual-num">${String(index + 1).padStart(2, '0')}</span>
+          <i class="${project.icon || 'fa-solid fa-layer-group'} card-visual-icon"></i>
+          <div class="card-visual-tools">${(project.tools || []).slice(0, 4).map(t => `<span>${t}</span>`).join('')}</div>
         </div>
       `;
-      visibleProjectsHTML += cardHTML;
-    });
+    const badgeHTML = project.badge
+      ? `<span class="project-status-badge">${project.badge}</span>`
+      : '';
+
+    return `
+      <div class="project-card ${cardClass} ${extraClass}" data-filter-key="${project.filterKey || 'all'}">
+        <div class="card-image">
+          ${badgeHTML}
+          ${visualHTML}
+        </div>
+        <a href="${pagePrefix}${project.link}" class="project-card-link">
+          <div class="project-card-body">
+            <span class="project-category">${project.category}</span>
+            <h3 class="project-title">${project.title}</h3>
+            <p class="project-desc">${project.description}</p>
+            ${project.result || (project.outcomes && project.outcomes[0]) ? `<p class="project-result-line"><b>Result</b> ${project.result || project.outcomes[0]}</p>` : ''}
+            <span class="project-view-link">View case study &rarr;</span>
+          </div>
+        </a>
+      </div>
+    `;
+  };
+
+  const renderHomeProjects = (filter = 'all') => {
+    if (!projectsGrid) return;
+
+    const filteredProjects =
+      filter === 'all'
+        ? data.projects.filter(p => !p.isHidden)
+        : data.projects.filter(p => p.filterKey === filter);
+
+    const cardsHTML = filteredProjects.map((p, i) => buildProjectCardHTML(p, '', i)).join('');
 
     const viewMoreCardHTML = `
-      <a href="${window.location.pathname.includes('/pages/') || window.location.pathname.includes('\\pages\\') ? '' : 'pages/'}all-projects.html" class="project-card view-more-card" style="text-decoration: none;">
+      <a href="${pagePrefix}all-projects.html" class="project-card view-more-card" style="text-decoration: none;">
         <div class="view-more-content">
           <i class="fa-solid fa-plus view-more-icon"></i>
           <h3 class="view-more-title">View All Projects</h3>
-          <p class="view-more-desc">See all my work</p>
+          <p class="view-more-desc">Explore every build &amp; workflow</p>
         </div>
       </a>
     `;
 
-    projectsGrid.innerHTML = visibleProjectsHTML + viewMoreCardHTML;
-  }
+    projectsGrid.innerHTML = cardsHTML + viewMoreCardHTML;
+  };
+
+  let allFilter = 'all';
+  let allQuery = '';
+  const projectCountEl = document.getElementById('projectCount');
+
+  const matchesQuery = (p, q) => {
+    if (!q) return true;
+    const hay = [p.title, p.description, p.category, (p.tools || []).join(' ')].join(' ').toLowerCase();
+    return q.toLowerCase().split(/\s+/).every(word => hay.includes(word));
+  };
+
+  const renderAllProjects = (filter = allFilter, query = allQuery) => {
+    if (!allProjectsGrid) return;
+    allFilter = filter;
+    allQuery = query;
+
+    const filtered = data.projects.filter(p =>
+      (filter === 'all' || p.filterKey === filter) && matchesQuery(p, query)
+    );
+
+    const cards = filtered.map((p, i) => buildProjectCardHTML(p, 'all-project-card', i)).join('');
+    const ctaCard = `
+      <a href="../index.html#contact" class="project-card all-project-card cta-project-card">
+        <div class="cta-project-inner">
+          <span class="cta-project-kicker">${filtered.length ? 'Your project' : 'No match yet'}</span>
+          <h3 class="cta-project-title">${filtered.length ? "Don't see what you need?" : "Let's build it anyway."}</h3>
+          <p class="cta-project-desc">Describe the problem in plain words. I'll tell you the simplest way to fix it.</p>
+          <span class="project-view-link">Tell me what you need &rarr;</span>
+        </div>
+      </a>`;
+    allProjectsGrid.innerHTML = cards + ctaCard;
+
+    if (projectCountEl) {
+      projectCountEl.textContent = `Showing ${filtered.length} of ${data.projects.length} projects`;
+    }
+  };
+
+  renderHomeProjects('all');
+  renderAllProjects('all', '');
 
   // --- Project Filters interaction ---
   const projectFilters = document.getElementById('projectFilters');
@@ -191,46 +284,29 @@ function injectPortfolioData() {
     const filterBtns = projectFilters.querySelectorAll('.filter-btn');
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-        // Remove active class from all
         filterBtns.forEach(b => b.classList.remove('active'));
-        // Add active class to clicked button
         btn.classList.add('active');
+        const filterValue = btn.getAttribute('data-filter') || 'all';
+        renderHomeProjects(filterValue);
+        renderAllProjects(filterValue, allQuery);
       });
     });
   }
 
-  if (allProjectsGrid) {
-    let allProjectsHTML = '';
-    data.projects.forEach((project) => {
-      const cardClass = `proj-${project.cardStyle}`;
-      const cardHTML = `
-        <div class="project-card ${cardClass} all-project-card">
-          <div class="card-image">
-            <span>Image Placeholder</span>
-          </div>
-          <a href="${window.location.pathname.includes('/pages/') || window.location.pathname.includes('\\pages\\') ? '' : 'pages/'}${project.link}" class="project-card-link">
-            <div class="project-card-body">
-              <span class="project-category">${project.category}</span>
-              <h3 class="project-title">${project.title}</h3>
-              <p class="project-desc">${project.description}</p>
-              <span class="project-view-link">View project &rarr;</span>
-            </div>
-          </a>
-        </div>
-      `;
-      allProjectsHTML += cardHTML;
-    });
-    allProjectsGrid.innerHTML = allProjectsHTML;
+  const projectSearch = document.getElementById('projectSearch');
+  if (projectSearch) {
+    projectSearch.addEventListener('input', () => renderAllProjects(allFilter, projectSearch.value.trim()));
+  }
 
-    // We will handle GSAP for all-projects.html inside the HTML page directly or here
-    // Let's rely on standard DOM loading if done here, but since it's an async module, it might work:
+  if (allProjectsGrid) {
     setTimeout(() => {
       if (typeof gsap !== 'undefined') {
-        gsap.from(".all-projects-header > *", {
-          y: 30,
+        // Heading + description are revealed by animations.js; animating them here too
+        // made the two tweens fight and left the description invisible.
+        gsap.from(".work-toolbar", {
+          y: 20,
           opacity: 0,
-          duration: 0.8,
-          stagger: 0.1,
+          duration: 0.6,
           ease: "power2.out"
         });
         gsap.from(".all-project-card", {
@@ -249,18 +325,19 @@ function injectPortfolioData() {
   const contactSocialsContainer = document.getElementById('contactSocialsContainer');
   if (contactSocialsContainer) {
     contactSocialsContainer.innerHTML = data.socials.map(social => {
-      // Font Awesome icons for socials
       let iconHtml = '';
-      if (social.iconClass === 'dribbble') {
-        iconHtml = `<i class="fa-brands fa-dribbble"></i>`;
+      if (social.iconClass === 'github') {
+        iconHtml = `<i class="fa-brands fa-github"></i>`;
       } else if (social.iconClass === 'linkedin') {
         iconHtml = `<i class="fa-brands fa-linkedin-in"></i>`;
+      } else if (social.iconClass === 'dribbble') {
+        iconHtml = `<i class="fa-brands fa-dribbble"></i>`;
       } else {
         iconHtml = `<i class="fa-brands fa-instagram"></i>`;
       }
 
       return `
-        <a href="${social.url}" class="btn-social" aria-label="${social.name}">
+        <a href="${social.url}" target="_blank" rel="noopener noreferrer" class="btn-social" aria-label="${social.name}">
           ${iconHtml}
         </a>
       `;
@@ -433,3 +510,17 @@ function initRoiCalculator() {
   // Initial calculation
   calculateROI();
 }
+
+
+// --- Copy email button ---
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.contact-copy');
+  if (!btn) return;
+  const done = () => {
+    btn.classList.add('copied');
+    btn.querySelector('span').textContent = 'Copied!';
+    setTimeout(() => { btn.classList.remove('copied'); btn.querySelector('span').textContent = 'Copy'; }, 1800);
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).then(done, done);
+  else done();
+});
